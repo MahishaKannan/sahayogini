@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sahayogini - Women Safety App</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Leaflet for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🌸 SAHAYOGINI</h1>
+        <p class="tagline">Your Digital Sister</p>
+    </div>
+
+    <!-- SOS Button -->
+    <div class="sos-container">
+        <button id="sosBtn" class="sos-button">
+            <span class="sos-text">SOS</span>
+            <span class="sos-subtext">Emergency</span>
+        </button>
+        <p id="sosStatus" class="status-text">Tap in emergency</p>
+    </div>
+    
+        <!-- NEW: Disguise Mode Toggle -->
+    <div style="text-align: center; margin: 10px 0;">
+        <button onclick="toggleDisguiseMode()" id="disguiseBtn" class="disguise-btn">
+            🕵️ Activate Disguise Mode
+        </button>
+        <p class="small-text">App looks like study notes when active</p>
+    </div>
+    <!-- Feature Cards -->
+    <div class="cards-container">
+        <div class="info-card" onclick="showHealth()">
+            <div class="card-icon">🩺</div>
+            <h3>Health Tips</h3>
+            <p>Periods, diet, wellness</p>
+        </div>
+        
+        <div class="info-card" onclick="showSafety()">
+            <div class="card-icon">🛡️</div>
+            <h3>Safety Tips</h3>
+            <p>Stay safe on campus</p>
+        </div>
+    </div>
+    <!-- NEW: Safety Check-in Section -->
+    
+    <div class="checkin-section">
+        <h2>⏰ Safety Check-in</h2>
+        <p>Set timer when walking alone</p>
+        <div style="display: flex; gap: 10px; margin: 15px 0; flex-wrap: wrap;">
+            <button onclick="startCheckIn(5)" class="checkin-btn">5 min</button>
+            <button onclick="startCheckIn(10)" class="checkin-btn">10 min</button>
+            <button onclick="startCheckIn(15)" class="checkin-btn">15 min</button>
+            <button onclick="cancelCheckIn()" class="checkin-btn cancel">Cancel</button>
+        </div>
+        <div id="timerDisplay" class="timer-display"></div>
+    </div>
+    <!-- Map Section -->
+        <!-- Map Section -->
+    <div class="map-section">
+        <h2>🗺️ Safe Route Map</h2>
+        
+        <!-- NEW: Current Location Button (ADD THIS) -->
+        <div style="text-align: center; margin: 15px 0;">
+            <button onclick="showCurrentLocation()" class="current-location-btn">
+                📍 Find My Current Location
+            </button>
+        </div>
+        
+        <!-- Map buttons -->
+        <div class="map-buttons">
+            <button class="map-btn safe-btn" onclick="setSafeMode()">✅ Mark Safe</button>
+            <button class="map-btn unsafe-btn" onclick="setUnsafeMode()">❌ Mark Unsafe</button>
+        </div>
+        
+        <!-- Map container -->
+        <div id="map" style="height: 300px; width: 100%; border-radius: 15px; margin: 15px 0; border: 2px solid #f8bbd0;"></div>
+        
+        <!-- Status text -->
+        <p id="mapStatus" class="map-status">📍 Click button to find your location</p>
+    </div>
+    <!-- Emergency Numbers -->
+    <div class="emergency-section">
+        <h2>📞 Emergency Helplines</h2>
+        <div class="helpline-item" onclick="callNumber('100')">
+            <span>🚓 Police</span>
+            <span class="number">100</span>
+        </div>
+        <div class="helpline-item" onclick="callNumber('1091')">
+            <span>🚺 Women Helpline</span>
+            <span class="number">1091</span>
+        </div>
+        <div class="helpline-item" onclick="callNumber('102')">
+            <span>🚑 Ambulance</span>
+            <span class="number">102</span>
+        </div>
+        <div class="helpline-item" onclick="callNumber('112')">
+            <span>🆘 Emergency</span>
+            <span class="number">112</span>
+        </div>
+    </div>
+
+    <!-- Health Tips Section -->
+    <div id="healthSection" class="hidden-section">
+        <h2>🌸 Health Tips</h2>
+        
+        <div class="tip-card">
+            <h4>🩸 Period Pain Relief</h4>
+            <p>• Use hot water bag<br>• Rest well<br>• Drink warm water<br>• Light exercise<br>• Avoid cold drinks</p>
+        </div>
+        
+        <div class="tip-card">
+            <h4>🥗 Healthy Diet</h4>
+            <p>• Eat iron-rich foods (spinach, dates)<br>• Stay hydrated (8 glasses water)<br>• Include fruits and vegetables<br>• Take calcium for bones<br>• Avoid junk food</p>
+        </div>
+        
+        <div class="tip-card">
+            <h4>🧠 Mental Wellness</h4>
+            <p>• Take breaks between study<br>• Talk to friends and family<br>• Deep breathing exercises<br>• Sleep 7-8 hours<br>• Don't keep stress inside</p>
+        </div>
+        
+        <div class="tip-card">
+            <h4>⚕️ PCOS Awareness</h4>
+            <p>• Regular exercise helps<br>• Eat balanced diet<br>• Maintain healthy weight<br>• Consult doctor if irregular periods<br>• Don't ignore symptoms</p>
+        </div>
+        
+        <button class="close-btn" onclick="hideSection()">Close</button>
+    </div>
+    <!-- NEW: Evidence Locker Section -->
+    <div class="locker-section">
+        <h2>🔒 Evidence Locker</h2>
+        <p>Securely store incident details (encrypted)</p>
+        
+        <textarea id="incidentNote" placeholder="Describe what happened (date, time, location, description)..." rows="4"></textarea>
+        
+        <div style="display: flex; gap: 10px; margin: 15px 0;">
+            <button onclick="saveIncident()" class="locker-btn save">💾 Save Securely</button>
+            <button onclick="viewIncidents()" class="locker-btn view">📋 View Records</button>
+            <button onclick="clearAllIncidents()" class="locker-btn clear">🗑️ Clear All</button>
+        </div>
+        
+        <div id="incidentList" class="incident-list"></div>
+    </div>
+
+    <!-- Safety Tips Section -->
+    <div id="safetySection" class="hidden-section">
+        <h2>🛡️ Safety Tips</h2>
+        
+        <div class="tip-card">
+            <h4>🏫 On Campus</h4>
+            <p>• Avoid lonely areas at night<br>• Walk in groups after dark<br>• Share location with friends<br>• Save emergency contacts<br>• Use well-lit pathways</p>
+        </div>
+        
+        <div class="tip-card">
+            <h4>🚌 While Traveling</h4>
+            <p>• Share trip details with family<br>• Use trusted transport apps<br>• Keep phone charged<br>• Sit near driver in buses<br>• Avoid empty compartments</p>
+        </div>
+        
+        <div class="tip-card">
+            <h4>🏠 Hostel Safety</h4>
+            <p>• Lock door even if going nearby<br>• Don't open door to strangers<br>• Report suspicious activity<br>• Keep emergency numbers handy<br>• Inform warden about issues</p>
+        </div>
+        
+        <div class="tip-card">
+            <h4>📱 Online Safety</h4>
+            <p>• Don't share personal details<br>• Block and report harassment<br>• Use strong passwords<br>• Don't meet strangers alone<br>• Keep privacy settings high</p>
+        </div>
+        
+        <div class="tip-card">
+            <h4>🌙 Night Safety</h4>
+            <p>• Share live location with family<br>• Keep pepper spray handy<br>• Stay in well-lit areas<br>• Save emergency contacts on speed dial<br>• Trust your instincts</p>
+        </div>
+        
+        <button class="close-btn" onclick="hideSection()">Close</button>
+    </div>
+
+    <script src="/static/script.js"></script>
+    <!-- Hidden Admin Panel (Press A key 3 times to open) -->
+    <div id="adminPanel" style="display:none; background:white; padding:20px; border-radius:15px; margin:20px 0; border:3px solid #880e4f;">
+        <h3 style="color:#880e4f;">🛠️ Admin Panel</h3>
+        <button onclick="viewReports()" style="background:#880e4f; color:white; border:none; padding:10px 20px; border-radius:10px; margin:5px; cursor:pointer;">View Reports</button>
+        <button onclick="clearAllReports()" style="background:#f44336; color:white; border:none; padding:10px 20px; border-radius:10px; margin:5px; cursor:pointer;">Clear Reports</button>
+        <div id="adminOutput" style="margin-top:15px; padding:10px; background:#f5f5f5; border-radius:10px;"></div>
+    </div>
+
+    <script>
+        // Secret code to show admin panel (press A key 3 times)
+        let keyCount = 0;
+        document.addEventListener('keydown', function(e) {
+            if(e.key === 'a' || e.key === 'A') {
+                keyCount++;
+                if(keyCount >= 3) {
+                    document.getElementById('adminPanel').style.display = 'block';
+                    keyCount = 0;
+                }
+                setTimeout(() => keyCount = 0, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
